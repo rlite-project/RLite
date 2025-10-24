@@ -44,7 +44,7 @@ conda activate rlite
 
 ```bash
 # install vllm
-pip install vllm accelerate
+pip install vllm==0.8.3 accelerate
 
 # flash attention 2 (make sure you have 64 CPU cores)
 MAX_JOBS=64 pip install flash-attn --no-build-isolation
