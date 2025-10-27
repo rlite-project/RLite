@@ -66,6 +66,12 @@ class VllmWorker(BaseWorker):
         sampling_params: SamplingParams | dict | None = None,
         is_io_worker: bool = False,
     ):
+        # Ensure sampling_params is not None
+        if sampling_params is None:
+            sampling_params = SamplingParams()
+        elif isinstance(sampling_params, dict):
+            sampling_params = SamplingParams(**sampling_params)
+        
         index_book = {}
         while True:
             self._keep_stepping(

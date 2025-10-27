@@ -1,3 +1,9 @@
+import os
+
+# Force disable vLLM V1 engine BEFORE any vLLM imports
+# This must be set before importing any module that imports vLLM
+os.environ["VLLM_USE_V1"] = "0"
+
 import torch
 
 import rlite.third_party.transformers.monkey_patch  # noqa
@@ -22,7 +28,10 @@ def init(
 
     assert debug_mode in ["debugpy", "pdb"], f"Invalid debug mode: {debug_mode}"
 
-    ray_env = {"env_vars": {"RAY_DEDUP_LOGS": "0"}}
+    # Force disable vLLM V1 engine for compatibility
+    os.environ["VLLM_USE_V1"] = "0"
+
+    ray_env = {"env_vars": {"RAY_DEDUP_LOGS": "0", "VLLM_USE_V1": "0"}}
 
     if debug_mode == "pdb":
         os.environ["RAY_DEBUG"] = "legacy"

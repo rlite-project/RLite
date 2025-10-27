@@ -165,6 +165,10 @@ class Fsdp2Worker(BaseTrainWorker):
 
         for key in self._named_parameters:
             if key not in exist_keys:
+                # Skip optional bias parameters that might not exist in some models
+                # (e.g., Qwen2 models don't have bias in attention layers)
+                if key.endswith('.bias'):
+                    continue
                 raise KeyError(f"Key '{key}' not found in the state_dict.")
 
     @abort_if_not_cuda
